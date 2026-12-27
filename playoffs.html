@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WML Playoff Picture</title>
+<meta name="claude:search" content="Playoff picture for the Working Man League's two Madden franchise leagues, WML1 and WML2. Shows division standings, current playoff seeds for each conference, and a predictor where visitors pick winners of remaining games to see how the seeds change. Football-field styled page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0f1512);--ink:light-dark(#121814,#eef2ee);--mute:light-dark(#566159,#9fada3);--line:light-dark(#dfe4df,#26312b);--card:light-dark(#fff,#16201b);--chip:light-dark(#e8ede8,#1f2b25);--turf:#0b5d3b;--turf2:#084a2f;--gold:#f2c230;--chalk:#f4f7f2;--pts:light-dark(#0b5d3b,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--turf);color:var(--chalk);background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.09) calc(10% - 1px) 10%)}
+.hero .wrap{padding-top:30px;padding-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;opacity:.9}
+.brand b{background:var(--gold);color:#1b1400;padding:2px 8px;border-radius:4px;font-family:Oswald,sans-serif}
+.hero h1{font-size:clamp(34px,6vw,52px);margin:16px 0 8px}
+.hero p{margin:0;color:#d5e6dc;max-width:680px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.pill{font:700 17px Oswald,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:var(--chalk);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.pill[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1b1400}
+.pill:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="brand"><b>WML</b> Working Man League</div>
+  <h1>Playoff picture</h1>
+  <p id="sub">Current seeds from every result so far. Pick winners of the games left to see how the bracket could shake out.</p>
+  <div class="row">
+    <div role="tablist" aria-label="League" style="display:flex;gap:8px"><button class="pill" role="tab" id="t-wml1">WML1</button><button class="pill" role="tab" id="t-wml2">WML2</button></div>
+    <div class="nav"><a class="pill" href="./">Leaderboard</a><a class="pill" href="history.html">Team history</a><a class="pill" href="faq.html">FAQ</a></div>
+  </div>
+</div></header>
+
+<style>
+.sec{padding:28px 0}
+.sec h2{font-size:clamp(24px,4vw,34px);margin-bottom:4px}
+.subt{color:var(--mute);margin:0 0 14px}
+.seeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.conf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.conf h3{font-size:24px;margin-bottom:10px}
+.seed{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.seed:first-of-type{border-top:0}
+.seed .n{font:700 22px Oswald,sans-serif;color:var(--pts)}
+.seed .tm b{display:block}
+.seed .tm span{color:var(--mute);font-size:13px}
+.seed .rec{font:700 18px Oswald,sans-serif}
+.tag{display:inline-block;font:600 11px Inter,sans-serif;border:1px solid currentColor;border-radius:999px;padding:0 6px;margin-left:6px;color:var(--pts);vertical-align:2px}
+.bubble{margin-top:10px;color:var(--mute);font-size:14px}
+</style>
+<section class="sec"><div class="wrap">
+  <h2 id="seed-h">Playoff seeds</h2>
+  <p class="subt" id="seed-sub"></p>
+  <div class="seeds" id="seeds"></div>
+</div></section>
+
+<style>
+.pred{background:var(--card);border-block:1px solid var(--line)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.game{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px}
+.game .at{color:var(--mute);font-size:13px}
+.pick{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0 8px}
+.pick[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1400}
+.pick:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wkh{font:700 18px Oswald,sans-serif;margin:14px 0 8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tools button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.empty{color:var(--mute)}
+</style>
+<section class="sec pred"><div class="wrap">
+  <h2>Predictor</h2>
+  <p class="subt">Tap the team you think wins in the next three weeks of unplayed games. The seeds above update as you pick. Picks stay on your device only.</p>
+  <div class="tools"><button id="reset">Clear my picks</button></div>
+  <div id="games"></div>
+</div></section>
+
+<style>
+.divs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-size:14px}
+th{color:var(--mute);font-weight:600;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+caption{caption-side:top;text-align:left;font:700 18px Oswald,sans-serif;padding:0 0 6px}
+td .o{color:var(--mute);font-size:12px;display:block}
+footer{padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+<section class="sec" style="padding-top:8px"><div class="wrap">
+  <h2>Division standings</h2>
+  <p class="subt">Regular season, including your picks. Ties count as half a win.</p>
+  <div class="divs" id="divs"></div>
+</div></section>
+<footer><div class="wrap" id="foot">Loading schedule…</div></footer>
+
+<script>
+{
+const DIVS={"AFC East":["BUF","MIA","NE","NYJ"],"AFC North":["BAL","CIN","CLE","PIT"],"AFC South":["HOU","IND","JAX","TEN"],"AFC West":["DEN","KC","LV","LAC"],"NFC East":["DAL","NYG","PHI","WAS"],"NFC North":["CHI","DET","GB","MIN"],"NFC South":["ATL","CAR","NO","TB"],"NFC West":["AZ","LAR","SF","SEA"]};
+const NAME={AZ:"Cardinals",ATL:"Falcons",BAL:"Ravens",BUF:"Bills",CAR:"Panthers",CHI:"Bears",CIN:"Bengals",CLE:"Browns",DAL:"Cowboys",DEN:"Broncos",DET:"Lions",GB:"Packers",HOU:"Texans",IND:"Colts",JAX:"Jaguars",KC:"Chiefs",LV:"Raiders",LAC:"Chargers",LAR:"Rams",MIA:"Dolphins",MIN:"Vikings",NE:"Patriots",NO:"Saints",NYG:"Giants",NYJ:"Jets",PHI:"Eagles",PIT:"Steelers",SF:"49ers",SEA:"Seahawks",TB:"Buccaneers",TEN:"Titans",WAS:"Commanders"};
+const DIV_OF={};for(const [d,ts] of Object.entries(DIVS))ts.forEach(t=>DIV_OF[t]=d);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let S=null,lg="wml1",picks={};
+const loadPicks=()=>{try{picks=JSON.parse(localStorage.getItem("wmlPicks-"+lg)||"{}")}catch(e){picks={}}};
+const savePicks=()=>{try{localStorage.setItem("wmlPicks-"+lg,JSON.stringify(picks))}catch(e){}};
+
+function table(){
+  const L=S.leagues[lg],cur=L.seasons[0],T={};
+  Object.keys(NAME).forEach(t=>T[t]={t,w:0,l:0,tie:0,pf:0,pa:0});
+  const remaining=[];
+  for(const [w,games] of Object.entries(cur.weeks)){ if(+w>18)continue;
+    games.forEach((g,i)=>{const [a,as,h,hs]=g;
+      if(as==null||hs==null){const id=w+":"+i;remaining.push({id,w,a,h});const p=picks[id];if(p){T[p].w++;T[p===a?h:a].l++;}return;}
+      T[a].pf+=as;T[a].pa+=hs;T[h].pf+=hs;T[h].pa+=as;
+      if(as>hs){T[a].w++;T[h].l++}else if(hs>as){T[h].w++;T[a].l++}else{T[a].tie++;T[h].tie++}});
+  }
+  Object.values(T).forEach(r=>{const g=r.w+r.l+r.tie;r.pct=g?(r.w+r.tie/2)/g:0;r.diff=r.pf-r.pa;});
+  return {T,remaining,season:cur.season};
+}
+const order=(a,b)=>b.pct-a.pct||b.diff-a.diff||b.pf-a.pf||a.t.localeCompare(b.t);
+const rec=r=>`${r.w}-${r.l}${r.tie?"-"+r.tie:""}`;
+const owner=t=>(S.owners[lg]||{})[t];
+
+function render(){
+  const {T,remaining,season}=table();
+  $("t-wml1").setAttribute("aria-selected",lg==="wml1");$("t-wml2").setAttribute("aria-selected",lg==="wml2");
+  $("seed-h").textContent=`${lg.toUpperCase()} playoff seeds`;
+  $("seed-sub").textContent=`${season} · ${remaining.length} regular-season game${remaining.length===1?"":"s"} left on the schedule${Object.keys(picks).length?` · includes ${Object.keys(picks).length} of your picks`:""}`;
+  $("seeds").innerHTML=["AFC","NFC"].map(c=>{
+    const divs=Object.keys(DIVS).filter(d=>d.startsWith(c));
+    const winners=divs.map(d=>DIVS[d].map(t=>T[t]).sort(order)[0]).sort(order);
+    const rest=divs.flatMap(d=>DIVS[d]).map(t=>T[t]).filter(r=>!winners.includes(r)).sort(order);
+    const seeds=[...winners,...rest.slice(0,3)];
+    const out=rest.slice(3,5);
+    return `<div class="conf"><h3>${c}</h3>${seeds.map((r,i)=>`<div class="seed"><div class="n">${i+1}</div><div class="tm"><b>${esc(NAME[r.t])}${owner(r.t)?`<span class="tag">${esc(owner(r.t))}</span>`:""}</b><span>${i<4?esc(DIV_OF[r.t])+" leader":"Wild card"}</span></div><div class="rec">${rec(r)}</div></div>`).join("")}<div class="bubble">In the hunt: ${out.map(r=>`${esc(NAME[r.t])} ${rec(r)}`).join(", ")||"none"}</div></div>`;
+  }).join("");
+  const byWeek={};remaining.forEach(g=>(byWeek[g.w]=byWeek[g.w]||[]).push(g));const showWeeks=Object.keys(byWeek).sort((x,y)=>x-y).slice(0,3);Object.keys(byWeek).forEach(k=>{if(!showWeeks.includes(k))delete byWeek[k]});
+  $("games").innerHTML=remaining.length?Object.entries(byWeek).map(([w,gs])=>`<div class="wkh">Week ${esc(w)}</div><div class="games">${gs.map(g=>`<div class="game"><button class="pick" data-id="${g.id}" data-t="${g.a}" aria-pressed="${picks[g.id]===g.a}">${esc(NAME[g.a])}</button><span class="at">at</span><button class="pick" data-id="${g.id}" data-t="${g.h}" aria-pressed="${picks[g.id]===g.h}">${esc(NAME[g.h])}</button></div>`).join("")}</div>`).join(""):`<p class="empty">No unplayed games are posted for this league yet. Upcoming weeks appear here once they're on the schedule.</p>`;
+  $("divs").innerHTML=Object.entries(DIVS).map(([d,ts])=>`<table><caption>${esc(d)}</caption><thead><tr><th>Team</th><th>W-L</th><th>PF</th><th>PA</th><th>Diff</th></tr></thead><tbody>${ts.map(t=>T[t]).sort(order).map(r=>`<tr><td>${esc(NAME[r.t])}${owner(r.t)?`<span class="o">${esc(owner(r.t))}</span>`:""}</td><td>${rec(r)}</td><td>${r.pf}</td><td>${r.pa}</td><td>${r.diff>0?"+":""}${r.diff}</td></tr>`).join("")}</tbody></table>`).join("");
+  $("foot").textContent=`Results updated ${S.updated}. Tiebreakers use point differential, then points scored. The official Madden tiebreakers can differ.`;
+}
+$("games").addEventListener("click",e=>{const b=e.target.closest(".pick");if(!b)return;const id=b.dataset.id,t=b.dataset.t;if(picks[id]===t)delete picks[id];else picks[id]=t;savePicks();render();});
+$("reset").addEventListener("click",()=>{picks={};savePicks();render();});
+function go(k){lg=k;loadPicks();if(location.hash!=="#"+k)history.replaceState(null,"","#"+k);if(S)render();}
+$("t-wml1").addEventListener("click",()=>go("wml1"));$("t-wml2").addEventListener("click",()=>go("wml2"));
+go(location.hash==="#wml2"?"wml2":"wml1");
+fetch("schedule.json?t="+Date.now()).then(r=>r.json()).then(d=>{S=d;render();}).catch(()=>{$("foot").textContent="Couldn't load the schedule. Refresh to try again.";});
+}
+</script>
+</body>
+</html>
