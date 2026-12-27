@@ -241,5 +241,55 @@ fromHash();
 fetch("data.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){LIVE=d;render();}}).catch(()=>{});
 }
 </script>
+
+<style>
+#snd{position:fixed;right:16px;bottom:16px;z-index:50;font:700 15px Oswald,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--gold);background:var(--turf);color:var(--chalk);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#snd:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<button id="snd" aria-pressed="false">🔊 Tap for intro</button>
+<script>
+{
+// Original WML hype intro, synthesized in the browser (about 13 seconds).
+let ctx=null,master=null,playing=false,played=false,muted=false;
+try{muted=localStorage.getItem("wmlMute")==="1"}catch(e){}
+const btn=document.getElementById("snd");
+const label=()=>{btn.textContent=muted?"🔇 Sound off":(playing?"⏹ Stop intro":"🔊 Play intro");btn.setAttribute("aria-pressed",String(playing));};
+if(muted)label();
+const hz=n=>440*Math.pow(2,(n-69)/12);
+function tone(t,n,dur,vol,type,cut){const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=type;o.frequency.value=hz(n);f.type="lowpass";f.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.04);g.gain.setValueAtTime(vol,t+dur*0.7);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);}
+function brass(t,notes,dur,vol){notes.forEach(n=>{tone(t,n,dur,vol,"sawtooth",1800);tone(t,n+12,dur,vol*0.35,"square",2400);});}
+function drum(t,vol){const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+0.35);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.55);}
+function snare(t,vol){const b=ctx.createBuffer(1,ctx.sampleRate*0.2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type="highpass";f.frequency.value=1500;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(master);s.start(t);}
+function play(){
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();}
+  if(ctx.state==="suspended")ctx.resume();
+  master=ctx.createGain();master.gain.value=0.55;master.connect(ctx.destination);
+  const t0=ctx.currentTime+0.05,b=0.42; // beat length
+  // drum roll build
+  for(let i=0;i<12;i++)snare(t0+i*b/4,0.15+i*0.03);
+  drum(t0+3*b,0.9);
+  // original fanfare: D major, rising call and answer
+  const D=[50,57,62,66],Bb=[46,53,58,62],C=[48,55,60,64],G=[43,50,55,59],A=[45,52,57,61];
+  const lead=[[3,62,0.5],[3.5,66,0.5],[4,69,1],[5,71,0.5],[5.5,69,0.5],[6,74,1.5],[8,72,0.5],[8.5,71,0.5],[9,69,1],[10,74,0.5],[10.5,76,0.5],[11,78,2.2]];
+  lead.forEach(([s,n,d])=>tone(t0+s*b,n,d*b,0.16,"sawtooth",2600));
+  [[3,D,2],[5,Bb,1],[6,C,2],[8,G,1],[9,A,1],[10,Bb,1],[11,D,4]].forEach(([s,c,d])=>brass(t0+s*b,c,d*b,0.05));
+  [3,4,5,6,7,8,9,10,11].forEach(s=>{drum(t0+s*b,0.7);snare(t0+(s+0.5)*b,0.25);});
+  [11,11.25,11.5,12,13,14].forEach(s=>drum(t0+s*b,0.9));
+  // big finish hits
+  [15,16.5,18].forEach((s,i)=>{brass(t0+s*b,i<2?D.map(n=>n+12):D,i<2?0.5*b:6*b,0.07);drum(t0+s*b,1);snare(t0+s*b,0.4);});
+  const end=t0+18*b+6*b;
+  master.gain.setValueAtTime(0.55,end-1.5);master.gain.linearRampToValueAtTime(0.0001,end);
+  playing=true;played=true;label();
+  setTimeout(()=>{playing=false;label();},(end-ctx.currentTime)*1000+200);
+}
+function stop(){if(master){try{master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(0.0001,ctx.currentTime+0.2);}catch(e){}}playing=false;label();}
+btn.addEventListener("click",e=>{e.stopPropagation();
+  if(muted){muted=false;try{localStorage.removeItem("wmlMute")}catch(_){}play();return;}
+  if(playing){stop();muted=true;try{localStorage.setItem("wmlMute","1")}catch(_){}label();}else play();});
+// First tap anywhere on the page plays the intro once, unless the visitor turned sound off.
+const first=e=>{if(e.target===btn)return;document.removeEventListener("pointerdown",first);if(!played&&!muted&&!playing)play();};
+document.addEventListener("pointerdown",first);
+}
+</script>
 </body>
 </html>
