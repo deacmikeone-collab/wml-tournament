@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WML Tournament</title>
+<meta name="claude:search" content="Season-long owner tournament leaderboard for the Working Man League's two Madden franchise leagues, WML1 and WML2. Visitors switch leagues and choose the running season total or a single week to see owners ranked by points from seven team stats: interceptions, running back carries, touchdowns, wide receiver receptions, rushing yards, receiving yards and tackles. Styled like a football field scoreboard with category leader bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0f1512);--ink:light-dark(#121814,#eef2ee);--mute:light-dark(#566159,#9fada3);--line:light-dark(#dfe4df,#26312b);--card:light-dark(#fff,#16201b);--chip:light-dark(#e8ede8,#1f2b25);--turf:#0b5d3b;--turf2:#084a2f;--gold:#f2c230;--chalk:#f4f7f2;--pts:light-dark(#0b5d3b,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;background:var(--card)}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--turf);color:var(--chalk);background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.09) calc(10% - 1px) 10%)}
+.hero .wrap{padding-top:34px;padding-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;opacity:.9}
+.brand b{background:var(--gold);color:#1b1400;padding:2px 8px;border-radius:4px;font-family:Oswald,sans-serif}
+.hero h1{font-size:clamp(34px,6vw,54px);margin:18px 0 8px}
+.hero p{max-width:640px;margin:0;color:#d5e6dc}
+.award{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:rgba(0,0,0,.22);border:1px solid rgba(242,194,48,.6);border-radius:999px;padding:7px 16px;font-weight:600}
+.award span{color:var(--gold);font-family:Oswald,sans-serif;font-size:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{font:700 17px Oswald,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:var(--chalk);cursor:pointer}
+.pill[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1b1400}
+.pill:focus-visible,.wk:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.pod{background:var(--turf2);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.12)}
+.pod.first{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.pod .rk{font:700 15px Oswald,sans-serif;color:var(--gold)}
+.pod .nm{font:700 clamp(18px,3vw,26px) Oswald,sans-serif;margin:4px 0 2px;overflow-wrap:anywhere}
+.pod .tm{color:#bcd5c7;font-size:14px}
+.pod .pt{font:700 32px Oswald,sans-serif;margin-top:8px}
+.pod .pt small{font:600 13px Inter,sans-serif;color:#bcd5c7}
+@media(max-width:560px){.podium{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>WML</b> Working Man League</div>
+    <h1>WML Tournament leaderboard</h1>
+    <p>Every team owner ranked on seven team stats all season long. The owner with the most combined points at the end of the regular season wins.</p>
+    <div class="award">Tournament award: <span>To be announced</span></div>
+    <div class="row" role="tablist" aria-label="League">
+      <button class="pill" role="tab" id="t-wml1">WML1</button>
+      <button class="pill" role="tab" id="t-wml2">WML2</button>
+    </div>
+    <div class="podium" id="podium"></div>
+  </div>
+</header>
+
+<style>
+.notice{background:var(--card);border-bottom:1px solid var(--line)}
+.notice .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px;padding-top:16px;padding-bottom:16px}
+.notice p{margin:0;font-size:15px}
+.notice strong{color:var(--pts)}
+</style>
+<div class="notice"><div class="wrap">
+  <p><strong>Register to be eligible.</strong> Owners must register to receive the award at the end of the season. Use the registration form in the <b>#🏆・tournament-registration</b> channel on the WML Discord: enter your league, team, primary gamer tag and secondary gamer tag.</p>
+  <p><strong>Registered tag.</strong> Owners who complete the registration form get a <span class="reg" style="margin:0">Registered</span> tag next to their name on the leaderboard. Only registered owners can win the award.</p>
+  <p><strong>Owner gamer tag only.</strong> Your secondary gamer tag is the one you use when taking control of a CPU team. For now, only games played under your primary owner gamer tag count toward the tournament.</p>
+  <p><strong>More stats coming.</strong> Additional stats may be added to the tournament based on participation.</p>
+</div></div>
+
+<style>
+.sec{padding:30px 0}
+.sec h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 16px}
+.views{display:flex;gap:6px;background:var(--chip);padding:4px;border-radius:999px;width:fit-content;margin-bottom:14px}
+.views button{font:600 15px Inter,sans-serif;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.views button[aria-selected=true]{background:var(--turf);color:var(--chalk)}
+.weeks{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.wk{font:600 14px Inter,sans-serif;min-height:40px;min-width:56px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.wk[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1400}
+.wk:disabled{opacity:.45;cursor:default}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600;background:var(--card)}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+td.name b{display:block}td.name span{color:var(--mute);font-size:13px}
+.reg{display:inline-block;margin-left:6px;font:600 11px Inter,sans-serif;color:var(--pts);border:1px solid currentColor;border-radius:999px;padding:0 6px;vertical-align:2px}
+td.pts{font:700 20px Oswald,sans-serif;color:var(--pts)}
+tr.lead td{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+td .r{display:block;font-size:12px;color:var(--mute)}
+.empty{padding:22px;background:var(--card);border-radius:12px;color:var(--mute)}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <h2 id="stand-h">Standings</h2>
+    <p class="sub" id="stand-sub"></p>
+    <div class="views" role="tablist" aria-label="View">
+      <button role="tab" id="v-total">Running total</button>
+      <button role="tab" id="v-week">Week totals</button>
+    </div>
+    <div class="weeks" id="weeks" hidden></div>
+    <div id="table"></div>
+  </div>
+</section>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.cat h3{font-size:22px}
+.cat .ldr{color:var(--mute);font-size:14px;margin:2px 0 12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--turf);min-width:2px}
+.bar.top i{background:var(--gold)}
+.bar b{text-align:right}
+</style>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="cat-h">Category leaders</h2>
+    <p class="sub">Team totals from every game an owner's team played, CPU opponents included.</p>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--turf);color:var(--chalk)}
+.how .wrap{padding-top:34px;padding-bottom:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.how h2{font-size:32px}
+.how p{margin:6px 0 0;color:#d5e6dc}
+.how strong{color:var(--gold)}
+footer{padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+<section class="how">
+  <div class="wrap">
+    <div><h2>How points are earned</h2>
+      <p><strong>1. Rank every stat.</strong> Owners are ranked from most to least in each of the seven stats.</p>
+      <p><strong>2. Points by place.</strong> First place in a stat earns as many points as there are owners in the league. Each place below earns one point less, down to 1 point for last. In WML1 (12 owners) first earns 12, second 11, last 1.</p>
+      <p><strong>3. Ties share.</strong> Owners tied in a stat all get the higher points. Two owners tied for first both earn 12.</p>
+      <p><strong>4. Add them up.</strong> An owner's score is the total from all seven stats. Most points wins. A tie on points is broken by touchdowns.</p>
+      <p id="howex"></p></div>
+    <div><p><strong>Seven stats:</strong> team interceptions, running back carries, team touchdowns (passing, rushing and defensive), wide receiver receptions, team rushing yards, team receiving yards and team tackles.</p><p><strong>Who counts:</strong> only teams run by an owner, under the owner&#39;s primary gamer tag. CPU teams are left out, including a CPU team an owner controls with a secondary tag.</p></div>
+    <div><p><strong>Award:</strong> to be announced. It goes to the registered owner with the most running-total points in each league at the end of the regular season.</p><p><strong>Source:</strong> madden.tools box scores, regular season. A week fills in once its games are exported.</p></div>
+  </div>
+</section>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const DATA={"updated":"Dec 27, 2026","wml1":{"season":"Season 2","owners":[["dragosjinx","Raiders","LV"],["steadyizdfw","Eagles","PHI"],["Wildmanjack","Commanders","WAS"],["WR214","Lions","DET"],["GreeneryyBeats","Giants","NYG"],["Deacone","Broncos","DEN"],["td5423","Chiefs","KC"],["Deecoor","Bears","CHI"],["Carpe_Diem_4aith","Chargers","LAC"],["ComebackQB","Vikings","MIN"],["BigRaggeddy225","Titans","TEN"],["ComebackQB2","49ers","SF"]],"weeks":{"1":{"DEN":[2,14,3,4,121,96,19],"CHI":[3,7,5,11,46,306,13],"PHI":[3,23,5,3,269,105,16],"TEN":[1,19,2,12,95,180,51],"MIN":[2,8,3,11,46,297,20],"SF":[2,4,3,7,24,328,20],"DET":[3,28,3,7,184,131,14],"LV":[1,16,2,4,207,134,11],"WAS":[2,15,6,2,235,44,16],"NYG":[1,16,2,9,142,205,11],"LAC":[3,14,5,2,103,178,18],"KC":[1,6,2,9,7,322,15]},"2":{"DET":[0,9,0,5,31,102,14],"DEN":[5,16,5,5,115,233,12],"KC":[2,13,7,10,98,452,14],"MIN":[2,3,4,11,42,308,24],"CHI":[2,13,5,8,69,353,14],"LV":[0,16,1,4,95,95,13]}}},"wml2":{"season":"Season 1","owners":[["WEXTHEMASTER","Steelers","PIT"],["steadyizdfw","Buccaneers","TB"],["ComebackQB2","Vikings","MIN"],["dragosjinx","Bears","CHI"],["Deecoor","Lions","DET"],["GreeneryyBeats","Panthers","CAR"],["Carpe_Diem_4aith","Falcons","ATL"],["Deacone","Packers","GB"],["td5423","Saints","NO"],["WR214","Giants","NYG"]],"weeks":{"1":{"TB":[0,22,4,4,246,167,15],"NO":[2,7,3,8,27,336,16],"DET":[3,4,6,10,85,336,21],"ATL":[0,11,5,9,84,378,13],"PIT":[3,22,8,3,262,137,22],"CHI":[0,18,3,4,221,77,12],"CAR":[0,15,3,5,124,103,21],"GB":[0,7,2,7,34,228,16],"MIN":[3,10,4,6,36,247,15]},"2":{"DET":[2,8,10,13,44,555,17],"MIN":[2,14,6,10,100,392,19],"CHI":[1,13,2,5,75,190,17],"GB":[4,7,1,4,30,94,20]}}}};
+const REGISTERED={wml1:["deacone","wr214","dragosjinx"],wml2:["deacone","wr214"]};
+const CATS=[["int","Interceptions","INT","INT"],["rb","RB carries","carries","RB car"],["td","Touchdowns","TD","TD"],["wr","WR receptions","rec","WR rec"],["ryd","Rushing yards","yds","Rush yds"],["cyd","Receiving yards","yds","Rec yds"],["tkl","Team tackles","tackles","Tackles"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const st={lg:"wml1",view:"total",week:null};
+
+function statsFor(lg,week){
+  const L=DATA[lg];
+  return L.owners.map(([owner,team,ab])=>{
+    const s={owner,team,gp:0};for(const [k] of CATS)s[k]=0;
+    for(const [w,teams] of Object.entries(L.weeks)){
+      if(week!=null&&String(week)!==w)continue;
+      const v=teams[ab];if(!v)continue;
+      CATS.forEach(([k],i)=>s[k]+=v[i]||0);s.gp++;
+    }
+    return s;
+  });
+}
+function score(rows){
+  const n=rows.length;
+  for(const r of rows){r.pts=0;r.rk={};}
+  for(const [k] of CATS)for(const r of rows){const b=rows.filter(o=>o[k]>r[k]).length;r.rk[k]=b+1;r.pts+=n-b;}
+  rows.sort((a,b)=>b.pts-a.pts||b.td-a.td||a.owner.localeCompare(b.owner));
+  rows.forEach((r,i)=>r.place=(i&&rows[i-1].pts===r.pts)?rows[i-1].place:i+1);
+  return rows;
+}
+const weekList=lg=>Object.keys(DATA[lg].weeks).map(Number).sort((a,b)=>a-b);
+
+function render(){
+  const L=DATA[st.lg],wl=weekList(st.lg);
+  if(st.view==="week"&&(st.week==null||!wl.includes(st.week)))st.week=wl[wl.length-1];
+  const wk=st.view==="week"?st.week:null;
+  const all=statsFor(st.lg,wk);
+  const rows=score(wk==null?all:all.filter(r=>r.gp>0));
+  for(const k of ["wml1","wml2"])$("t-"+k).setAttribute("aria-selected",k===st.lg);
+  $("v-total").setAttribute("aria-selected",st.view==="total");
+  $("v-week").setAttribute("aria-selected",st.view==="week");
+  const tot=score(statsFor(st.lg,null));
+  $("podium").innerHTML=tot.slice(0,3).map((r,i)=>`<div class="pod${i?'':' first'}"><div class="rk">${["1st","2nd","3rd"][i]} place · running total</div><div class="nm">${esc(r.owner)}</div><div class="tm">${esc(r.team)}</div><div class="pt">${r.pts} <small>points</small></div></div>`).join("");
+  $("stand-h").textContent=`${st.lg.toUpperCase()} standings`;
+  $("stand-sub").textContent=wk==null?`${L.season} regular season · running total through week ${wl[wl.length-1]} · ${rows.length} owners`:`${L.season} · week ${wk} only · ${rows.length} owners played`;
+  const W=$("weeks");W.hidden=st.view!=="week";
+  W.innerHTML=Array.from({length:Math.max(...wl,1)},(_,i)=>i+1).map(w=>`<button class="wk" data-w="${w}" aria-pressed="${w===wk}"${wl.includes(w)?'':' disabled'}>Wk ${w}</button>`).join("");
+  $("table").innerHTML=rows.length?`<div class="scroll"><table><thead><tr><th>#</th><th>Owner</th>${CATS.map(c=>`<th>${c[3]}</th>`).join("")}<th>Points</th></tr></thead><tbody>${rows.map((r,i)=>`<tr${i?'':' class="lead"'}><td>${r.place}</td><td class="name"><b>${esc(r.owner)}${(REGISTERED[st.lg]||[]).includes(r.owner.toLowerCase())?'<span class="reg">Registered</span>':''}</b><span>${esc(r.team)}</span></td>${CATS.map(([k])=>`<td>${r[k]}<span class="r">#${r.rk[k]}</span></td>`).join("")}<td class="pts">${r.pts}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No owner games exported for this week yet.</div>`;
+  $("cat-h").textContent=wk==null?"Category leaders · running total":`Category leaders · week ${wk}`;
+  $("cats").innerHTML=rows.length?CATS.map(([k,label,unit])=>{
+    const s=[...rows].sort((a,b)=>b[k]-a[k]),max=Math.max(1,s[0][k]);
+    const leaders=s.filter(r=>r[k]===s[0][k]).map(r=>r.owner).join(", ");
+    return `<div class="cat"><h3>${label}</h3><div class="ldr">Leader: ${esc(leaders)} · ${s[0][k]} ${unit}</div>${s.map(r=>`<div class="bar${r[k]===s[0][k]?' top':''}"><span>${esc(r.owner)}</span><i style="width:${r[k]/max*100}%"></i><b>${r[k]}</b></div>`).join("")}</div>`;
+  }).join(""):"";
+  const ex=tot[0];if(ex){const n=tot.length;$("howex").textContent=`Example: ${ex.owner} leads ${st.lg.toUpperCase()} with ${ex.pts} of a possible ${n*CATS.length} points: `+CATS.map(([k,,,s])=>`${s} #${ex.rk[k]} (${n-ex.rk[k]+1})`).join(", ")+".";}
+  $("foot").textContent=`Stats from madden.tools box scores as of ${DATA.updated}. Weeks without exported box scores aren't counted yet.`;
+}
+
+function fromHash(){
+  const h=location.hash.slice(1).split("-");
+  st.lg=h[0]==="wml2"?"wml2":"wml1";
+  if(h[1]==="week"){st.view="week";st.week=h[2]?Number(h[2]):null;}else{st.view="total";}
+  render();
+}
+function go(){location.hash=st.view==="week"?`${st.lg}-week-${st.week}`:st.lg;}
+$("t-wml1").addEventListener("click",()=>{st.lg="wml1";st.week=null;go();});
+$("t-wml2").addEventListener("click",()=>{st.lg="wml2";st.week=null;go();});
+$("v-total").addEventListener("click",()=>{st.view="total";go();});
+$("v-week").addEventListener("click",()=>{st.view="week";if(st.week==null){const wl=weekList(st.lg);st.week=wl[wl.length-1];}go();});
+$("weeks").addEventListener("click",e=>{const b=e.target.closest(".wk");if(b&&!b.disabled){st.week=Number(b.dataset.w);go();}});
+addEventListener("hashchange",fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
