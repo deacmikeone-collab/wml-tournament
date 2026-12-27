@@ -142,7 +142,7 @@ footer{padding:22px 0;color:var(--mute);font-size:14px}
       <p><strong>4. Add them up.</strong> An owner's score is the total from all seven stats. Most points wins. A tie on points is broken by touchdowns.</p>
       <p id="howex"></p></div>
     <div><p><strong>Seven stats:</strong> team interceptions, running back carries, team touchdowns (passing, rushing and defensive), wide receiver receptions, team rushing yards, team receiving yards and team tackles.</p><p><strong>Who counts:</strong> only teams run by an owner, under the owner&#39;s primary gamer tag. CPU teams are left out, including a CPU team an owner controls with a secondary tag.</p></div>
-    <div><p><strong>Award:</strong> to be announced. It goes to the registered owner with the most running-total points in each league at the end of the regular season.</p><p><strong>Source:</strong> madden.tools box scores, regular season. A week fills in once its games are exported.</p></div>
+    <div><p><strong>Award:</strong> to be announced. It goes to the registered owner with the most running-total points in each league at the end of the regular season.</p><p><strong>Stats:</strong> official WML league game results, regular season. A week fills in once its games are submitted.</p></div>
   </div>
 </section>
 <footer><div class="wrap" id="foot"></div></footer>
@@ -201,7 +201,7 @@ function render(){
     return `<div class="cat"><h3>${label}</h3><div class="ldr">Leader: ${esc(leaders)} · ${s[0][k]} ${unit}</div>${s.map(r=>`<div class="bar${r[k]===s[0][k]?' top':''}"><span>${esc(r.owner)}</span><i style="width:${r[k]/max*100}%"></i><b>${r[k]}</b></div>`).join("")}</div>`;
   }).join(""):"";
   const ex=tot[0];if(ex){const n=tot.length;$("howex").textContent=`Example: ${ex.owner} leads ${st.lg.toUpperCase()} with ${ex.pts} of a possible ${n*CATS.length} points: `+CATS.map(([k,,,s])=>`${s} #${ex.rk[k]} (${n-ex.rk[k]+1})`).join(", ")+".";}
-  $("foot").textContent=`Stats from madden.tools box scores as of ${DATA.updated}. Weeks without exported box scores aren't counted yet.`;
+  $("foot").textContent=`Stats updated ${DATA.updated}. Games not yet submitted aren't counted.`;
 }
 
 function fromHash(){
