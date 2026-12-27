@@ -32,6 +32,7 @@ h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
 .award span{color:var(--gold);font-family:Oswald,sans-serif;font-size:18px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .pill{font:700 17px Oswald,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:var(--chalk);cursor:pointer}
+.faqlink{display:inline-flex;align-items:center;text-decoration:none;margin-left:auto}
 .pill[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1b1400}
 .pill:focus-visible,.wk:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
@@ -53,6 +54,7 @@ h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
     <div class="row" role="tablist" aria-label="League">
       <button class="pill" role="tab" id="t-wml1">WML1</button>
       <button class="pill" role="tab" id="t-wml2">WML2</button>
+      <a class="pill faqlink" href="faq.html">FAQ</a>
     </div>
     <div class="podium" id="podium"></div>
   </div>
@@ -160,7 +162,7 @@ footer{padding:22px 0;color:var(--mute);font-size:14px}
     <div><p><strong>Award:</strong> to be announced. It goes to the registered owner with the most running-total points in each league at the end of the regular season.</p><p><strong>Stats:</strong> official WML league game results, regular season. A week fills in once its games are submitted.</p></div>
   </div>
 </section>
-<footer><div class="wrap" id="foot"></div></footer>
+<footer><div class="wrap"><span id="foot"></span> · <a href="faq.html" style="color:inherit">Tournament FAQ</a></div></footer>
 
 <script>
 {
