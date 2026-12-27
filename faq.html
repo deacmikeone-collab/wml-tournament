@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WML Tournament FAQ</title>
+<meta name="claude:search" content="Frequently asked questions about the Working Man League stats tournament for its two Madden franchise leagues. Explains the eight stats, how points are earned, registration, gamer tags, CPU games, the owner-funded prize pool and when stats update. A football-field styled page of expandable questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0f1512);--ink:light-dark(#121814,#eef2ee);--mute:light-dark(#566159,#9fada3);--line:light-dark(#dfe4df,#26312b);--card:light-dark(#fff,#16201b);--turf:#0b5d3b;--gold:#f2c230;--chalk:#f4f7f2;--pts:light-dark(#0b5d3b,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--turf);color:var(--chalk);background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.09) calc(10% - 1px) 10%)}
+.hero .wrap{padding-top:30px;padding-bottom:30px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;opacity:.9}
+.brand b{background:var(--gold);color:#1b1400;padding:2px 8px;border-radius:4px;font-family:Oswald,sans-serif}
+.hero h1{font-size:clamp(34px,6vw,52px);margin:16px 0 8px}
+.hero p{margin:0;color:#d5e6dc;max-width:620px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 20px;border-radius:999px;background:var(--gold);color:#1b1400;font:700 16px Oswald,sans-serif;text-decoration:none}
+.back:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="brand"><b>WML</b> Working Man League</div>
+  <h1>Tournament FAQ</h1>
+  <p>Quick answers about the WML stats tournament: how it's scored, how to register, and how the prize pool works.</p>
+  <a class="back" href="./">← Back to the leaderboard</a>
+</div></header>
+
+<style>
+main{padding:28px 0 40px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 12px}
+summary{cursor:pointer;list-style:none;padding:16px 48px 16px 18px;font:700 19px Oswald,sans-serif;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:12px;font:700 26px Oswald,sans-serif;color:var(--pts)}
+details[open] summary::after{content:"–"}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:12px}
+.a{padding:0 18px 16px;color:var(--ink)}
+.a p{margin:0 0 10px}
+.a ul{margin:0 0 10px;padding-left:20px}
+.a b{color:var(--pts)}
+.tools{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tools button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+footer{padding:0 0 30px;color:var(--mute);font-size:14px}
+</style>
+<main><div class="wrap">
+  <div class="tools"><button id="openall">Open all</button><button id="closeall">Close all</button></div>
+
+  <details open><summary>What is the WML stats tournament?</summary><div class="a">
+    <p>A season-long competition between team owners in <b>WML1</b> and <b>WML2</b>. Each league has its own standings and its own winner. Owners are ranked on eight team stats from the games they play, and the owner with the most points at the end of the regular season wins.</p>
+  </div></details>
+
+  <details><summary>Which stats count?</summary><div class="a">
+    <ul>
+      <li>Team interceptions</li><li>Running back carries</li><li>Team touchdowns (passing, rushing and defensive)</li><li>Wide receiver receptions</li>
+      <li>Team rushing yards</li><li>Team receiving yards</li><li>Team tackles</li><li>Team sacks</li>
+    </ul>
+    <p>More stats may be added based on participation.</p>
+  </div></details>
+
+  <details><summary>How are points earned?</summary><div class="a">
+    <p>In each stat, owners are ranked from most to least. First place earns as many points as there are owners in the league, second earns one less, and so on down to 1 point for last. Owners tied in a stat share the higher points.</p>
+    <p>Your score is the total from all eight stats. In a 12-owner league the most you can earn is 96 points (12 × 8). A tie on points is broken by touchdowns.</p>
+  </div></details>
+
+  <details><summary>What's the difference between Running total and Week totals?</summary><div class="a">
+    <p><b>Running total</b> adds up every game you've played this season. This is what decides the award.</p>
+    <p><b>Week totals</b> shows one week at a time, ranked and scored the same way, so you can see who had the best week.</p>
+  </div></details>
+
+  <details><summary>Do I have to register?</summary><div class="a">
+    <p>Yes. Only registered owners can win the award. Register in the <b>#🏆・tournament-registration</b> channel on the WML Discord: tap <b>Register for WML1</b> or <b>Register for WML2</b> and fill in your team and gamer tags. In both leagues? Register once for each.</p>
+    <p>Registered owners get a <b>Registered</b> tag next to their name on the leaderboard.</p>
+  </div></details>
+
+  <details><summary>What are the primary and secondary gamer tags?</summary><div class="a">
+    <p>Your <b>primary gamer tag</b> is the one you use to play your own team. Your <b>secondary gamer tag</b> is the one you use when you take control of a CPU team. The secondary tag is optional.</p>
+  </div></details>
+
+  <details><summary>Do games I play as a CPU substitute count?</summary><div class="a">
+    <p>Not at this time. Only games played with your own team under your primary owner gamer tag count toward the tournament. Games against CPU opponents do count, as long as you're playing your own team.</p>
+  </div></details>
+
+  <details><summary>How does the prize pool work?</summary><div class="a">
+    <p>The awards are funded by registered owners. In the registration channel, tap <b>Pledge to prize pool</b> and enter the amount you'd like to donate. Your pledge is split evenly between the leagues you're registered in, so $20 from an owner in both leagues adds $10 to each.</p>
+    <p>Send your pledge by Cash App to <b>$Deacmike1</b> with the note <b>WML Tournament</b>. The leaderboard shows each league's total pledged and how much has been received. Individual amounts are never shown.</p>
+  </div></details>
+
+  <details><summary>Do I have to donate to win?</summary><div class="a">
+    <p>No. Donating is voluntary. To be eligible for the award you only need to register. Award details will be announced by the Commissioner.</p>
+  </div></details>
+
+  <details><summary>When do the stats update?</summary><div class="a">
+    <p>Stats are added once a week's games are submitted after the league advances. If one of your games is missing, let the Commissioner know. Games that haven't been submitted aren't counted yet.</p>
+  </div></details>
+
+  <details><summary>I changed my mind. Can I withdraw?</summary><div class="a">
+    <p>Yes. Tap <b>Withdraw</b> in the registration channel. Your registration and any unpaid pledge are removed. You can register again any time.</p>
+  </div></details>
+
+  <details><summary>Who do I contact with questions?</summary><div class="a">
+    <p>Message the Commissioner on the WML Discord or ask in general chat.</p>
+  </div></details>
+</div></main>
+<footer><div class="wrap">Working Man League · WML Tournament</div></footer>
+
+<script>
+{
+const all=()=>document.querySelectorAll("details");
+document.getElementById("openall").addEventListener("click",()=>all().forEach(d=>d.open=true));
+document.getElementById("closeall").addEventListener("click",()=>all().forEach(d=>d.open=false));
+}
+</script>
+</body>
+</html>
