@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WML Team History</title>
+<meta name="claude:search" content="Team history for the Working Man League's two Madden franchise leagues, WML1 and WML2. Pick a team to see its record and points each season, how far it went in the playoffs, and a game-by-game log of results. Football-field styled page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0f1512);--ink:light-dark(#121814,#eef2ee);--mute:light-dark(#566159,#9fada3);--line:light-dark(#dfe4df,#26312b);--card:light-dark(#fff,#16201b);--turf:#0b5d3b;--gold:#f2c230;--chalk:#f4f7f2;--pts:light-dark(#0b5d3b,#f2c230);--loss:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--turf);color:var(--chalk);background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.09) calc(10% - 1px) 10%)}
+.hero .wrap{padding-top:30px;padding-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;opacity:.9}
+.brand b{background:var(--gold);color:#1b1400;padding:2px 8px;border-radius:4px;font-family:Oswald,sans-serif}
+.hero h1{font-size:clamp(34px,6vw,52px);margin:16px 0 8px}
+.hero p{margin:0;color:#d5e6dc;max-width:680px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.pill{font:700 17px Oswald,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:var(--chalk);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.pill[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1b1400}
+.pill:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+select{font:600 16px Inter,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--gold);background:#fff;color:#121814;padding:0 12px;max-width:100%}
+select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="brand"><b>WML</b> Working Man League</div>
+  <h1>Team history</h1>
+  <p>Every team's record, season by season, and a game-by-game log.</p>
+  <div class="row">
+    <div role="tablist" aria-label="League" style="display:flex;gap:8px"><button class="pill" role="tab" id="t-wml1">WML1</button><button class="pill" role="tab" id="t-wml2">WML2</button></div>
+    <label><span style="position:absolute;left:-9999px">Team</span><select id="team"></select></label>
+    <div class="nav"><a class="pill" href="./">Leaderboard</a><a class="pill" href="playoffs.html">Playoffs</a><a class="pill" href="faq.html">FAQ</a></div>
+  </div>
+</div></header>
+
+<style>
+.sec{padding:28px 0}
+.top h2{font-size:clamp(28px,5vw,42px)}
+.top .own{color:var(--mute);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{font-size:20px;margin-bottom:6px}
+.big{font:700 40px Oswald,sans-serif;color:var(--pts);line-height:1}
+.card p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.card .po{color:var(--ink);font-weight:600}
+</style>
+<section class="sec top"><div class="wrap">
+  <h2 id="tname">…</h2>
+  <p class="own" id="town"></p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.log h2{font-size:clamp(24px,4vw,32px);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:22px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--mute);font-weight:600;font-size:12px}
+caption{caption-side:top;text-align:left;font:700 20px Oswald,sans-serif;padding:0 0 8px}
+.W{color:var(--pts);font-weight:700}.L{color:var(--loss);font-weight:700}.T{font-weight:700}
+.sched{color:var(--mute)}
+footer{padding:4px 0 26px;color:var(--mute);font-size:14px}
+</style>
+<section class="sec log" style="padding-top:0"><div class="wrap">
+  <h2>Game log</h2>
+  <div id="log"></div>
+</div></section>
+<footer><div class="wrap" id="foot">Loading schedule…</div></footer>
+
+<script>
+{
+const NAME={AZ:"Cardinals",ATL:"Falcons",BAL:"Ravens",BUF:"Bills",CAR:"Panthers",CHI:"Bears",CIN:"Bengals",CLE:"Browns",DAL:"Cowboys",DEN:"Broncos",DET:"Lions",GB:"Packers",HOU:"Texans",IND:"Colts",JAX:"Jaguars",KC:"Chiefs",LV:"Raiders",LAC:"Chargers",LAR:"Rams",MIA:"Dolphins",MIN:"Vikings",NE:"Patriots",NO:"Saints",NYG:"Giants",NYJ:"Jets",PHI:"Eagles",PIT:"Steelers",SF:"49ers",SEA:"Seahawks",TB:"Buccaneers",TEN:"Titans",WAS:"Commanders"};
+const ROUND={19:"Wild Card",20:"Divisional",21:"Conference",22:"Super Bowl",23:"Super Bowl"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let S=null,lg="wml1",team=null;
+
+function teamGames(season,t){
+  const rows=[];
+  Object.entries(season.weeks).sort((a,b)=>+a[0]-+b[0]).forEach(([w,games])=>games.forEach(([a,as,h,hs])=>{
+    if(a!==t&&h!==t)return;const home=h===t,opp=home?a:h,us=home?hs:as,them=home?as:hs;
+    const res=us==null||them==null?null:us>them?"W":us<them?"L":"T";if(!res&&season.complete)return;
+    rows.push({w:+w,opp,home,us,them,res});}));
+  return rows;
+}
+function summary(rows){
+  const reg=rows.filter(r=>r.w<=18&&r.res),po=rows.filter(r=>r.w>18&&r.res);
+  const s={w:0,l:0,t:0,pf:0,pa:0};reg.forEach(r=>{s[r.res.toLowerCase()]++;s.pf+=r.us;s.pa+=r.them;});
+  let playoff="Missed the playoffs or not recorded";
+  if(po.length){const last=po[po.length-1];playoff=last.res==="W"&&ROUND[last.w]==="Super Bowl"?"🏆 Won the Super Bowl":last.res==="W"?`Won in the ${ROUND[last.w]} round`:`Lost in the ${ROUND[last.w]} round`;}
+  return {...s,playoff,poCount:po.length};
+}
+function fillTeams(){
+  const own=S.owners[lg]||{};const sel=$("team");
+  const owned=Object.keys(NAME).filter(t=>own[t]).sort((a,b)=>NAME[a].localeCompare(NAME[b]));
+  const cpu=Object.keys(NAME).filter(t=>!own[t]).sort((a,b)=>NAME[a].localeCompare(NAME[b]));
+  sel.innerHTML=`<optgroup label="Owner teams">${owned.map(t=>`<option value="${t}">${esc(NAME[t])} · ${esc(own[t])}</option>`).join("")}</optgroup><optgroup label="CPU teams">${cpu.map(t=>`<option value="${t}">${esc(NAME[t])}</option>`).join("")}</optgroup>`;
+  if(!team||!NAME[team])team=owned[0]||"AZ";
+  sel.value=team;
+}
+function render(){
+  $("t-wml1").setAttribute("aria-selected",lg==="wml1");$("t-wml2").setAttribute("aria-selected",lg==="wml2");
+  const L=S.leagues[lg],own=(S.owners[lg]||{})[team];
+  $("tname").textContent=`${NAME[team]} · ${lg.toUpperCase()}`;
+  $("town").textContent=own?`Owner: ${own}`:"CPU team";
+  const seasons=L.seasons.map(se=>({se,rows:teamGames(se,team)}));
+  $("cards").innerHTML=seasons.map(({se,rows})=>{const s=summary(rows);const g=s.w+s.l+s.t;
+    return `<div class="card"><h3>${esc(se.season)}</h3><div class="big">${s.w}-${s.l}${s.t?"-"+s.t:""}</div><p>${g} regular-season game${g===1?"":"s"} · ${s.pf} scored · ${s.pa} allowed</p><p class="po">${g&&se.complete?esc(s.playoff):"Season in progress"}</p></div>`;}).join("");
+  $("log").innerHTML=seasons.map(({se,rows})=>`<table><caption>${esc(se.season)}</caption><thead><tr><th>Week</th><th>Opponent</th><th>Result</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.w>18?esc(ROUND[r.w]||"Playoffs"):"Week "+r.w}</td><td>${r.home?"vs":"at"} ${esc(NAME[r.opp])}</td><td>${r.res?`<span class="${r.res}">${r.res}</span> ${r.us}-${r.them}`:'<span class="sched">Not played yet</span>'}</td></tr>`).join("")||'<tr><td colspan="3" class="sched">No games recorded.</td></tr>'}</tbody></table>`).join("");
+  $("foot").textContent=`Results updated ${S.updated}. Only games submitted to the league are shown, so a season can be missing a few weeks.`;
+  const h="#"+lg+"-"+team;if(location.hash!==h)history.replaceState(null,"",h);
+}
+function setLg(k){lg=k;if(S){fillTeams();render();}}
+$("t-wml1").addEventListener("click",()=>setLg("wml1"));$("t-wml2").addEventListener("click",()=>setLg("wml2"));
+$("team").addEventListener("change",e=>{team=e.target.value;render();});
+const m=location.hash.match(/^#(wml1|wml2)-([A-Z]+)$/);if(m){lg=m[1];team=m[2];}
+fetch("schedule.json?t="+Date.now()).then(r=>r.json()).then(d=>{S=d;fillTeams();render();}).catch(()=>{$("foot").textContent="Couldn't load the schedule. Refresh to try again.";});
+}
+</script>
+</body>
+</html>
