@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T20:15:50.883592+00:00",
+  "updated": "2026-12-27T20:18:57.806866+00:00",
   "cashtag": "$Deacmike1",
   "pool": {
     "wml1": {
@@ -14,7 +14,33 @@
     }
   },
   "registered": {
-    "wml1": [],
-    "wml2": []
+    "wml1": [
+      "broncos",
+      "deacone",
+      "deacone",
+      "lions",
+      "wr214",
+      "wr214",
+      "raiders",
+      "dragosjinx",
+      "dragosjinx",
+      "bears",
+      "deecoor",
+      "deecoor"
+    ],
+    "wml2": [
+      "packers",
+      "deacone",
+      "deacone",
+      "giants",
+      "wr214",
+      "wr214",
+      "bears",
+      "dragosjinx",
+      "dragosjinx",
+      "lions",
+      "deecoor",
+      "deecoor"
+    ]
   }
 }
