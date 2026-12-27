@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-27T20:18:57.806866+00:00",
+  "updated": "2026-12-27T20:30:33.391756+00:00",
   "cashtag": "$Deacmike1",
   "pool": {
     "wml1": {
-      "pledged": 0.0,
+      "pledged": 10.0,
       "paid": 0.0,
-      "owners": 0
+      "owners": 1
     },
     "wml2": {
-      "pledged": 0.0,
+      "pledged": 10.0,
       "paid": 0.0,
-      "owners": 0
+      "owners": 1
     }
   },
   "registered": {
