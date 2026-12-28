@@ -74,7 +74,7 @@ h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
 </style>
 <div class="notice"><div class="wrap">
   <p><strong>Register to be eligible.</strong> Owners must register to receive the award at the end of the season. Use the registration form in the <b>#🏆・tournament-registration</b> channel on the WML Discord: enter your league, team, primary gamer tag and secondary gamer tag.</p>
-  <p><strong>Only registered owners are ranked.</strong> As soon as an owner registers their team, they join the leaderboard automatically, with every game they have already played counted. CPU-controlled teams are never ranked.</p>
+  <p><strong>Only registered owners can win.</strong> Every owner team is ranked, but only owners who register are eligible for the award. Unregistered owners are marked <span class="reg nr" style="margin:0">Not eligible</span> until they register; it updates automatically. CPU-controlled teams are never ranked.</p>
   <p><strong>Owner gamer tag only.</strong> Your secondary gamer tag is the one you use when taking control of a CPU team. For now, only games played under your primary owner gamer tag count toward the tournament.</p>
   <p><strong>More stats coming.</strong> Additional stats may be added to the tournament based on participation.</p>
 </div></div>
@@ -110,7 +110,7 @@ th,td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);whi
 th{font-size:13px;color:var(--mute);font-weight:600;background:var(--card)}
 th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
 td.name b{display:block}td.name span{color:var(--mute);font-size:13px}
-#unreg{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;font-size:14px}#unreg b{color:var(--pts)}
+.reg.nr{color:var(--muted,#9aa);opacity:.85}
 .reg{display:inline-block;margin-left:6px;font:600 11px Inter,sans-serif;color:var(--pts);border:1px solid currentColor;border-radius:999px;padding:0 6px;vertical-align:2px}
 td.pts{font:700 20px Oswald,sans-serif;color:var(--pts)}
 tr.lead td{background:color-mix(in srgb,var(--gold) 14%,transparent)}
@@ -127,7 +127,6 @@ td .r{display:block;font-size:12px;color:var(--mute)}
     </div>
     <div class="weeks" id="weeks" hidden></div>
     <div id="table"></div>
-    <div id="unreg"></div>
   </div>
 </section>
 
@@ -211,19 +210,18 @@ function render(){
   const L=DATA[st.lg],wl=weekList(st.lg);
   if(st.view==="week"&&(st.week==null||!wl.includes(st.week)))st.week=wl[wl.length-1];
   const wk=st.view==="week"?st.week:null;
-  const allOwners=statsFor(st.lg,wk),all=allOwners.filter(isReg),unreg=allOwners.filter(r=>!isReg(r));
+  const all=statsFor(st.lg,wk);
   const rows=score(wk==null?all:all.filter(r=>r.gp>0));
   for(const k of ["wml1","wml2"])$("t-"+k).setAttribute("aria-selected",k===st.lg);
   $("v-total").setAttribute("aria-selected",st.view==="total");
   $("v-week").setAttribute("aria-selected",st.view==="week");
-  const tot=score(statsFor(st.lg,null).filter(isReg));
-  $("podium").innerHTML=tot.slice(0,3).map((r,i)=>`<div class="pod${i?'':' first'}"><div class="rk">${["1st","2nd","3rd"][i]} place · running total</div><div class="nm">${esc(r.owner)}</div><div class="tm">${esc(r.team)}</div><div class="pt">${r.pts} <small>points</small></div></div>`).join("");
+  const tot=score(statsFor(st.lg,null)),elig=tot.filter(isReg);
+  $("podium").innerHTML=elig.slice(0,3).map((r,i)=>`<div class="pod${i?'':' first'}"><div class="rk">Award race #${i+1} · overall #${r.place}</div><div class="nm">${esc(r.owner)}</div><div class="tm">${esc(r.team)}</div><div class="pt">${r.pts} <small>points</small></div></div>`).join("");
   $("stand-h").textContent=`${st.lg.toUpperCase()} standings`;
-  $("stand-sub").textContent=wk==null?`${L.season} regular season · running total through week ${wl[wl.length-1]} · ${rows.length} registered owner${rows.length===1?'':'s'} ranked`:`${L.season} · week ${wk} only · ${rows.length} registered owner${rows.length===1?'':'s'} played`;
+  $("stand-sub").textContent=wk==null?`${L.season} regular season · running total through week ${wl[wl.length-1]} · ${rows.length} owners · ${rows.filter(isReg).length} registered and eligible`:`${L.season} · week ${wk} only · ${rows.length} owners played`;
   const W=$("weeks");W.hidden=st.view!=="week";
   W.innerHTML=Array.from({length:Math.max(...wl,1)},(_,i)=>i+1).map(w=>`<button class="wk" data-w="${w}" aria-pressed="${w===wk}"${wl.includes(w)?'':' disabled'}>Wk ${w}</button>`).join("");
-  $("table").innerHTML=rows.length?`<div class="scroll"><table><thead><tr><th>#</th><th>Owner</th>${CATS.map(c=>`<th>${c[3]}</th>`).join("")}<th>Points</th></tr></thead><tbody>${rows.map((r,i)=>`<tr${i?'':' class="lead"'}><td>${r.place}</td><td class="name"><b>${esc(r.owner)}</b><span>${esc(r.team)}</span></td>${CATS.map(([k])=>`<td>${r[k]}<span class="r">#${r.rk[k]}</span></td>`).join("")}<td class="pts">${r.pts}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${all.length?"No registered owner games submitted for this week yet.":"No registered owners yet. Register in #🏆・tournament-registration to be ranked."}</div>`;
-  $("unreg").innerHTML=unreg.length?`<b>Not ranked yet. Register to join the leaderboard:</b> ${unreg.map(r=>esc(r.owner)+" ("+esc(r.team)+")").join(", ")}`:"";
+  $("table").innerHTML=rows.length?`<div class="scroll"><table><thead><tr><th>#</th><th>Owner</th>${CATS.map(c=>`<th>${c[3]}</th>`).join("")}<th>Points</th></tr></thead><tbody>${rows.map((r,i)=>`<tr${i?'':' class="lead"'}><td>${r.place}</td><td class="name"><b>${esc(r.owner)}${isReg(r)?'<span class="reg">Registered</span>':'<span class="reg nr">Not eligible</span>'}</b><span>${esc(r.team)}</span></td>${CATS.map(([k])=>`<td>${r[k]}<span class="r">#${r.rk[k]}</span></td>`).join("")}<td class="pts">${r.pts}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No owner games submitted for this week yet.</div>`;
   $("cat-h").textContent=wk==null?"Category leaders · running total":`Category leaders · week ${wk}`;
   $("cats").innerHTML=rows.length?CATS.map(([k,label,unit])=>{
     const s=[...rows].sort((a,b)=>b[k]-a[k]),max=Math.max(1,s[0][k]);
