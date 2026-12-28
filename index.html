@@ -74,7 +74,7 @@ h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
 </style>
 <div class="notice"><div class="wrap">
   <p><strong>Register to be eligible.</strong> Owners must register to receive the award at the end of the season. Use the registration form in the <b>#🏆・tournament-registration</b> channel on the WML Discord: enter your league, team, primary gamer tag and secondary gamer tag.</p>
-  <p><strong>Registered tag.</strong> Owners who complete the registration form get a <span class="reg" style="margin:0">Registered</span> tag next to their name on the leaderboard. Only registered owners can win the award.</p>
+  <p><strong>Only registered owners are ranked.</strong> As soon as an owner registers their team, they join the leaderboard automatically, with every game they have already played counted. CPU-controlled teams are never ranked.</p>
   <p><strong>Owner gamer tag only.</strong> Your secondary gamer tag is the one you use when taking control of a CPU team. For now, only games played under your primary owner gamer tag count toward the tournament.</p>
   <p><strong>More stats coming.</strong> Additional stats may be added to the tournament based on participation.</p>
 </div></div>
@@ -110,6 +110,7 @@ th,td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);whi
 th{font-size:13px;color:var(--mute);font-weight:600;background:var(--card)}
 th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
 td.name b{display:block}td.name span{color:var(--mute);font-size:13px}
+#unreg{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;font-size:14px}#unreg b{color:var(--pts)}
 .reg{display:inline-block;margin-left:6px;font:600 11px Inter,sans-serif;color:var(--pts);border:1px solid currentColor;border-radius:999px;padding:0 6px;vertical-align:2px}
 td.pts{font:700 20px Oswald,sans-serif;color:var(--pts)}
 tr.lead td{background:color-mix(in srgb,var(--gold) 14%,transparent)}
@@ -126,6 +127,7 @@ td .r{display:block;font-size:12px;color:var(--mute)}
     </div>
     <div class="weeks" id="weeks" hidden></div>
     <div id="table"></div>
+    <div id="unreg"></div>
   </div>
 </section>
 
@@ -173,7 +175,7 @@ footer{padding:22px 0;color:var(--mute);font-size:14px}
 <script>
 {
 const DATA={"updated":"Dec 27, 2026","wml1":{"season":"Season 2","owners":[["dragosjinx","Raiders","LV"],["steadyizdfw","Eagles","PHI"],["Wildmanjack","Commanders","WAS"],["WR214","Lions","DET"],["GreeneryyBeats","Giants","NYG"],["Deacone","Broncos","DEN"],["td5423","Chiefs","KC"],["Deecoor","Bears","CHI"],["Carpe_Diem_4aith","Chargers","LAC"],["ComebackQB","Vikings","MIN"],["BigRaggeddy225","Titans","TEN"],["ComebackQB2","49ers","SF"]],"weeks":{"1":{"DEN":[2,14,3,4,121,96,19,2],"CHI":[3,7,5,11,46,306,13,1],"PHI":[3,23,5,3,269,105,16,5],"TEN":[1,19,2,12,95,180,51,4],"MIN":[2,8,3,11,46,297,20,3],"SF":[2,4,3,7,24,328,20,1],"DET":[3,28,3,7,184,131,14,1],"LV":[1,16,2,4,207,134,11,0],"WAS":[2,15,6,2,235,44,16,1],"NYG":[1,16,2,9,142,205,11,0],"LAC":[3,14,5,2,103,178,18,5],"KC":[1,6,2,9,7,322,15,0]},"2":{"DET":[0,9,0,5,31,102,14,0],"DEN":[5,16,5,5,115,233,12,0],"KC":[2,13,7,10,98,452,14,2],"MIN":[2,3,4,11,42,308,24,0],"CHI":[2,13,5,8,69,353,14,1],"LV":[0,16,1,4,95,95,13,4],"TEN":[1,12,1,5,120,87,23,0],"LAC":[1,15,6,6,149,317,11,3.5]}}},"wml2":{"season":"Season 1","owners":[["WEXTHEMASTER","Steelers","PIT"],["steadyizdfw","Buccaneers","TB"],["ComebackQB2","Vikings","MIN"],["dragosjinx","Bears","CHI"],["Deecoor","Lions","DET"],["GreeneryyBeats","Panthers","CAR"],["Carpe_Diem_4aith","Falcons","ATL"],["Deacone","Packers","GB"],["td5423","Saints","NO"],["WR214","Giants","NYG"]],"weeks":{"1":{"TB":[0,22,4,4,246,167,15,4],"NO":[2,7,3,8,27,336,16,3],"DET":[3,4,6,10,85,336,21,3],"ATL":[0,11,5,9,84,378,13,0],"PIT":[3,22,8,3,262,137,22,1],"CHI":[0,18,3,4,221,77,12,1],"CAR":[0,15,3,5,124,103,21,2],"GB":[0,7,2,7,34,228,16,1],"MIN":[3,10,4,6,36,247,15,0]},"2":{"DET":[2,8,10,13,44,555,17,2],"MIN":[2,14,6,10,100,392,19,3],"CHI":[1,13,2,5,75,190,17,3],"GB":[4,7,1,4,30,94,20,2],"CAR":[1,28,2,4,135,61,22,3],"ATL":[0,12,2,9,83,249,23,1],"PIT":[0,22,2,11,158,129,51,5],"TB":[3,23,6,4,281,59,11,0],"NO":[3,4,5,8,10,323,24,0]},"3":{"ATL":[3,16,4,3,152,225,12,0],"GB":[1,14,2,8,55,180,16,1],"CAR":[4,31,3,10,176,149,40,1],"DET":[1,7,5,12,35,429,19,1],"NYG":[1,13,0,5,53,59,15,1],"PIT":[1,17,6,20,63,385,48,3],"MIN":[0,8,4,5,89,266,17,4],"TB":[2,15,4,4,136,201,16,1],"NO":[5,8,10,4,186,464,20,4],"CHI":[4,21,7,7,166,212,11,0]},"4":{"CHI":[2,8,2,6,40,214,20,3],"NYG":[1,14,1,9,75,138,29,1],"ATL":[1,3,2,3,-4,191,14,0],"NO":[1,19,3,4,87,210,10,3]}}}};
-const REGISTERED={wml1:["deacone","wr214","dragosjinx"],wml2:["deacone","wr214"]};
+const REGISTERED={wml1:["broncos","lions","raiders","bears"],wml2:["packers","giants","bears","lions"]};
 let LIVE=null;
 const CATS=[["int","Interceptions","INT","INT"],["rb","RB carries","carries","RB car"],["td","Touchdowns","TD","TD"],["wr","WR receptions","rec","WR rec"],["ryd","Rushing yards","yds","Rush yds"],["cyd","Receiving yards","yds","Rec yds"],["tkl","Team tackles","tackles","Tackles"],["sck","Team sacks","sacks","Sacks"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -192,7 +194,7 @@ function statsFor(lg,week){
     return s;
   });
 }
-function isReg(r){const L=[...(REGISTERED[st.lg]||[]),...((LIVE&&LIVE.registered&&LIVE.registered[st.lg])||[])];return L.includes(r.owner.toLowerCase())||L.includes(r.team.toLowerCase());}
+function isReg(r){const L=(LIVE&&LIVE.registered&&LIVE.registered[st.lg])||REGISTERED[st.lg]||[];return L.includes(r.team.toLowerCase())||L.includes(r.owner.toLowerCase());}
 function money(x){return "$"+Number(x||0).toLocaleString(undefined,{maximumFractionDigits:2});}
 function renderPool(){const p=(LIVE&&LIVE.pool&&LIVE.pool[st.lg])||{pledged:0,paid:0,owners:0};$("pool-amt").textContent=money(p.pledged);$("pool-lbl").textContent=`pledged to ${st.lg.toUpperCase()} by ${p.owners} owner${p.owners===1?"":"s"}`;$("pool-paid").textContent=money(p.paid);if(LIVE&&LIVE.cashtag)$("cashtag").textContent=LIVE.cashtag;}
 function score(rows){
@@ -209,18 +211,19 @@ function render(){
   const L=DATA[st.lg],wl=weekList(st.lg);
   if(st.view==="week"&&(st.week==null||!wl.includes(st.week)))st.week=wl[wl.length-1];
   const wk=st.view==="week"?st.week:null;
-  const all=statsFor(st.lg,wk);
+  const allOwners=statsFor(st.lg,wk),all=allOwners.filter(isReg),unreg=allOwners.filter(r=>!isReg(r));
   const rows=score(wk==null?all:all.filter(r=>r.gp>0));
   for(const k of ["wml1","wml2"])$("t-"+k).setAttribute("aria-selected",k===st.lg);
   $("v-total").setAttribute("aria-selected",st.view==="total");
   $("v-week").setAttribute("aria-selected",st.view==="week");
-  const tot=score(statsFor(st.lg,null));
+  const tot=score(statsFor(st.lg,null).filter(isReg));
   $("podium").innerHTML=tot.slice(0,3).map((r,i)=>`<div class="pod${i?'':' first'}"><div class="rk">${["1st","2nd","3rd"][i]} place · running total</div><div class="nm">${esc(r.owner)}</div><div class="tm">${esc(r.team)}</div><div class="pt">${r.pts} <small>points</small></div></div>`).join("");
   $("stand-h").textContent=`${st.lg.toUpperCase()} standings`;
-  $("stand-sub").textContent=wk==null?`${L.season} regular season · running total through week ${wl[wl.length-1]} · ${rows.length} owners`:`${L.season} · week ${wk} only · ${rows.length} owners played`;
+  $("stand-sub").textContent=wk==null?`${L.season} regular season · running total through week ${wl[wl.length-1]} · ${rows.length} registered owner${rows.length===1?'':'s'} ranked`:`${L.season} · week ${wk} only · ${rows.length} registered owner${rows.length===1?'':'s'} played`;
   const W=$("weeks");W.hidden=st.view!=="week";
   W.innerHTML=Array.from({length:Math.max(...wl,1)},(_,i)=>i+1).map(w=>`<button class="wk" data-w="${w}" aria-pressed="${w===wk}"${wl.includes(w)?'':' disabled'}>Wk ${w}</button>`).join("");
-  $("table").innerHTML=rows.length?`<div class="scroll"><table><thead><tr><th>#</th><th>Owner</th>${CATS.map(c=>`<th>${c[3]}</th>`).join("")}<th>Points</th></tr></thead><tbody>${rows.map((r,i)=>`<tr${i?'':' class="lead"'}><td>${r.place}</td><td class="name"><b>${esc(r.owner)}${isReg(r)?'<span class="reg">Registered</span>':''}</b><span>${esc(r.team)}</span></td>${CATS.map(([k])=>`<td>${r[k]}<span class="r">#${r.rk[k]}</span></td>`).join("")}<td class="pts">${r.pts}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No owner games exported for this week yet.</div>`;
+  $("table").innerHTML=rows.length?`<div class="scroll"><table><thead><tr><th>#</th><th>Owner</th>${CATS.map(c=>`<th>${c[3]}</th>`).join("")}<th>Points</th></tr></thead><tbody>${rows.map((r,i)=>`<tr${i?'':' class="lead"'}><td>${r.place}</td><td class="name"><b>${esc(r.owner)}</b><span>${esc(r.team)}</span></td>${CATS.map(([k])=>`<td>${r[k]}<span class="r">#${r.rk[k]}</span></td>`).join("")}<td class="pts">${r.pts}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${all.length?"No registered owner games submitted for this week yet.":"No registered owners yet. Register in #🏆・tournament-registration to be ranked."}</div>`;
+  $("unreg").innerHTML=unreg.length?`<b>Not ranked yet. Register to join the leaderboard:</b> ${unreg.map(r=>esc(r.owner)+" ("+esc(r.team)+")").join(", ")}`:"";
   $("cat-h").textContent=wk==null?"Category leaders · running total":`Category leaders · week ${wk}`;
   $("cats").innerHTML=rows.length?CATS.map(([k,label,unit])=>{
     const s=[...rows].sort((a,b)=>b[k]-a[k]),max=Math.max(1,s[0][k]);
