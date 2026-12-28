@@ -47,7 +47,7 @@ select:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div class="row">
     <div role="tablist" aria-label="League" style="display:flex;gap:8px"><button class="pill" role="tab" id="t-wml1">WML1</button><button class="pill" role="tab" id="t-wml2">WML2</button></div>
     <label><span style="position:absolute;left:-9999px">Team</span><select id="team"></select></label>
-    <div class="nav"><a class="pill" href="./">Leaderboard</a><a class="pill" href="playoffs.html">Playoffs</a><a class="pill" href="faq.html">FAQ</a></div>
+    <div class="nav"><a class="pill" href="./">Leaderboard</a><a class="pill" href="playoffs.html">Playoffs</a><a class="pill" href="faq.html">FAQ</a><a class="pill" href="#" data-discord>Discord</a></div>
   </div>
 </div></header>
 
@@ -135,5 +135,6 @@ fetch("schedule.json?t="+Date.now()).then(r=>r.json()).then(d=>{S=d;fillTeams();
 }
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io"))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script src="discord.js"></script>
 </body>
 </html>
