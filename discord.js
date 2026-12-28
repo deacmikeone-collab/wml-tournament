@@ -5,7 +5,8 @@
   var CH=[
     ["➕","Join WML","New here? Get your invite",INV,1],
     ["💬","General chat","Talk with the league",base+"1412532974171455551"],
-    ["📅","Game schedule","Set up your games",base+"1585143923708530820"],
+    ["📅","WML1 game schedule","Set up your WML1 games",base+"1542368658632998912"],
+    ["📅","WML2 game schedule","Set up your WML2 games",base+"1546639357614497953"],
     ["🏆","Tournament registration","Register or pledge",base+"1586588191245209794"],
     ["🏠","WML server","Open the whole server",base.slice(0,-1)]
   ];
