@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WML Tournament FAQ</title>
 <meta name="claude:search" content="Frequently asked questions about the Working Man League stats tournament for its two Madden franchise leagues. Explains the eight stats, how points are earned, registration, gamer tags, CPU games, the owner-funded prize pool and when stats update. A football-field styled page of expandable questions.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b5d3b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WML">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -120,5 +126,6 @@ document.getElementById("openall").addEventListener("click",()=>all().forEach(d=
 document.getElementById("closeall").addEventListener("click",()=>all().forEach(d=>d.open=false));
 }
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io"))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
