@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="WML">
+<script src="theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -184,7 +185,7 @@ const st={lg:"wml1",view:"total",week:null};
 function statsFor(lg,week){
   const L=DATA[lg];
   return L.owners.map(([owner,team,ab])=>{
-    const s={owner,team,gp:0};for(const [k] of CATS)s[k]=0;
+    const s={owner,team,ab,gp:0};for(const [k] of CATS)s[k]=0;
     for(const [w,teams] of Object.entries(L.weeks)){
       if(week!=null&&String(week)!==w)continue;
       const v=teams[ab];if(!v)continue;
@@ -216,6 +217,7 @@ function render(){
   $("v-total").setAttribute("aria-selected",st.view==="total");
   $("v-week").setAttribute("aria-selected",st.view==="week");
   const tot=score(statsFor(st.lg,null)),elig=tot.filter(isReg);
+  const themed=tot[0]&&window.WMLTheme&&WMLTheme.apply(tot[0].ab,tot[0].team);
   $("podium").innerHTML=elig.slice(0,3).map((r,i)=>`<div class="pod${i?'':' first'}"><div class="rk">Award race #${i+1} · overall #${r.place}</div><div class="nm">${esc(r.owner)}</div><div class="tm">${esc(r.team)}</div><div class="pt">${r.pts} <small>points</small></div></div>`).join("");
   $("stand-h").textContent=`${st.lg.toUpperCase()} standings`;
   $("stand-sub").textContent=wk==null?`${L.season} regular season · running total through week ${wl[wl.length-1]} · ${rows.length} owners · ${rows.filter(isReg).length} registered and eligible`:`${L.season} · week ${wk} only · ${rows.length} owners played`;
@@ -230,7 +232,7 @@ function render(){
   }).join(""):"";
   const ex=tot[0];if(ex){const n=tot.length;$("howex").textContent=`Example: ${ex.owner} leads ${st.lg.toUpperCase()} with ${ex.pts} of a possible ${n*CATS.length} points: `+CATS.map(([k,,,s])=>`${s} #${ex.rk[k]} (${n-ex.rk[k]+1})`).join(", ")+".";}
   renderPool();
-  $("foot").textContent=`Stats updated ${DATA.updated}. Games not yet submitted aren't counted.`;
+  $("foot").textContent=`Stats updated ${DATA.updated}. Games not yet submitted aren't counted.`+(themed?` Page colors: ${tot[0].team}, ${st.lg.toUpperCase()} 1st place.`:"");
 }
 
 function fromHash(){
