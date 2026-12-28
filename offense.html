@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WML Team Offense</title>
+<meta name="claude:search" content="Team offense stats for the Working Man League's two Madden franchise leagues, WML1 and WML2, by season: total, passing and rushing yards, touchdowns, points per game, third down, red zone and turnovers. Sortable table with league leaders and owner teams marked.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b5d3b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WML">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0f1512);--ink:light-dark(#121814,#eef2ee);--mute:light-dark(#566159,#9fada3);--line:light-dark(#dfe4df,#26312b);--card:light-dark(#fff,#16201b);--chip:light-dark(#e8ede8,#1f2b25);--turf:#0b5d3b;--turf2:#084a2f;--gold:#f2c230;--chalk:#f4f7f2;--pts:light-dark(#0b5d3b,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--turf);color:var(--chalk);background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.09) calc(10% - 1px) 10%)}
+.hero .wrap{padding-top:30px;padding-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;opacity:.9}
+.brand b{background:var(--gold);color:#1b1400;padding:2px 8px;border-radius:4px;font-family:Oswald,sans-serif}
+.hero h1{font-size:clamp(34px,6vw,52px);margin:16px 0 8px}
+.hero p{margin:0;color:#d5e6dc;max-width:680px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.pill{font:700 17px Oswald,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:var(--chalk);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.pill[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1b1400}
+.pill:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="brand"><b>WML</b> Working Man League</div>
+  <h1>Team offense</h1>
+  <p>Every team's offense, season by season. Tap a column to sort. This is separate from the tournament, which still scores owner teams on its 8 stats.</p>
+  <div class="row">
+    <div role="tablist" aria-label="League" style="display:flex;gap:8px"><button class="pill" role="tab" id="t-wml1">WML1</button><button class="pill" role="tab" id="t-wml2">WML2</button></div>
+    <div class="nav"><a class="pill" href="./">Leaderboard</a><a class="pill" href="playoffs.html">Playoffs</a><a class="pill" href="history.html">Team history</a><a class="pill" href="faq.html">FAQ</a><a class="pill" href="#" data-discord>Discord</a></div>
+  </div>
+</div></header>
+
+<style>
+.sec{padding:24px 0}
+.sec h2{font-size:clamp(24px,4vw,34px);margin-bottom:4px}
+.subt{color:var(--mute);margin:0 0 14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--turf);color:var(--chalk);border-color:var(--turf)}
+.chip:focus-visible,.th:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-weight:600;font-size:15px}
+.tog input{width:20px;height:20px;accent-color:var(--turf)}
+.leaders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-bottom:22px}
+.ld{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--turf);border-radius:12px;padding:12px 14px}
+.ld .k{font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.ld .v{font:700 30px Oswald,sans-serif;color:var(--pts);line-height:1.1;margin-top:4px}
+.ld .t{font-weight:700}
+.ld .o{font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);background:var(--chip);position:sticky;top:0}
+th:first-child,td:first-child{text-align:center;width:2.5em}
+th:nth-child(2),td:nth-child(2){text-align:left}
+.th{all:unset;cursor:pointer;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:4px;min-height:32px}
+th[aria-sort] .th{color:var(--ink);font-weight:700}
+td.tm b{display:block}
+td.tm span{font-size:13px;color:var(--mute)}
+.own{display:inline-block;margin-left:6px;font:600 11px Inter,sans-serif;color:var(--pts);border:1px solid currentColor;border-radius:999px;padding:0 6px;vertical-align:2px}
+td.hi{font-weight:700;color:var(--pts)}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+footer{padding:22px 0 90px;color:var(--mute);font-size:14px}
+</style>
+<main>
+<section class="sec"><div class="wrap">
+  <h2 id="h">Team offense</h2>
+  <p class="subt" id="sub"></p>
+  <div class="bar">
+    <div id="seasons" style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Season"></div>
+    <label class="tog"><input type="checkbox" id="own"> Owner teams only</label>
+  </div>
+  <h3 style="font-size:22px;margin-bottom:10px">League leaders</h3>
+  <div class="leaders" id="leaders"></div>
+  <div class="scroll" id="tbl"></div>
+  <p class="note" id="note"></p>
+</div></section>
+</main>
+<footer><div class="wrap" id="foot">Loading stats…</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let O=null;const st={lg:"wml1",si:0,sort:"yds",dir:-1,own:false};
+// [key, header, title, value-fn, decimals, lowIsBetter]
+const C=[
+ ["gp","GP","Games played"],
+ ["yds","Yds","Total offensive yards"],
+ ["ypg","Yds/G","Yards per game",r=>r.gp?r.yds/r.gp:0,1],
+ ["pyd","Pass Yds","Passing yards"],
+ ["ryd","Rush Yds","Rushing yards"],
+ ["ptd","Pass TD","Passing touchdowns"],
+ ["rtd","Rush TD","Rushing touchdowns"],
+ ["fd","1st Dn","First downs"],
+ ["ppg","Pts/G","Points per game",null,1],
+ ["3rd","3rd %","Third-down conversion rate",null,1],
+ ["4th","4th %","Fourth-down conversion rate",null,1],
+ ["rz","RZ %","Red-zone scoring rate",null,1],
+ ["to","Giveaways","Interceptions plus fumbles lost",r=>(r.int||0)+(r.fum||0),0,true],
+ ["sck","Sacks","Sacks allowed",null,0,true]
+];
+function rowsFor(){
+  const S=O.leagues[st.lg][st.si],own=O.owners[st.lg]||{};
+  return S.teams.map(t=>{const r={team:t[0],ab:t[1]};O.cols.forEach((c,i)=>r[c]=t[2+i]);r.owner=S.current?own[r.ab]:null;C.forEach(([k,, ,f])=>{if(f)r[k]=f(r);});return r;});
+}
+const fmt=(v,d)=>v==null?"—":(d?Number(v).toFixed(d):Number(v).toLocaleString());
+function render(){
+  if(!O)return;
+  const L=O.leagues[st.lg];if(st.si>=L.length)st.si=0;const S=L[st.si];
+  for(const k of ["wml1","wml2"])$("t-"+k).setAttribute("aria-selected",k===st.lg);
+  $("seasons").innerHTML=L.map((s,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===st.si}">${esc(s.season)}${s.current?" (current)":""}</button>`).join("");
+  $("own").disabled=!S.current;if(!S.current)st.own=false;$("own").checked=st.own;
+  $("own").parentElement.title=S.current?"":"Owner list is for the current season only";
+  let rows=rowsFor();const all=rows;
+  if(st.own)rows=rows.filter(r=>r.owner);
+  const col=C.find(c=>c[0]===st.sort);
+  rows.sort((a,b)=>{const x=a[st.sort],y=b[st.sort];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*st.dir||a.team.localeCompare(b.team);});
+  $("h").textContent=`${st.lg.toUpperCase()} team offense · ${S.season}`;
+  const gp=all.map(r=>r.gp);
+  $("sub").textContent=`Regular season · ${Math.min(...gp)===Math.max(...gp)?Math.max(...gp)+" games":Math.min(...gp)+" to "+Math.max(...gp)+" games"} per team so far · ${rows.length} teams shown`;
+  const lead=(k,label,d,src)=>{const p=src.filter(r=>r[k]!=null).sort((a,b)=>b[k]-a[k])[0];return p?`<div class="ld"><div class="k">${label}</div><div class="v">${fmt(p[k],d)}</div><div class="t">${esc(p.team)}</div><div class="o">${p.owner?esc(p.owner):"CPU / unowned"}</div></div>`:"";};
+  const src=rows.map(r=>({...r,td:(r.ptd||0)+(r.rtd||0)}));
+  $("leaders").innerHTML=lead("yds","Total yards",0,src)+lead("pyd","Passing yards",0,src)+lead("ryd","Rushing yards",0,src)+lead("td","Offensive TDs",0,src)+lead("ppg","Points per game",1,src);
+  const best={};C.forEach(([k,,,,,low])=>{const v=rows.map(r=>r[k]).filter(v=>v!=null);if(v.length&&k!=="gp")best[k]=low?Math.min(...v):Math.max(...v);});
+  $("tbl").innerHTML=rows.length?`<table><caption class="sr" style="position:absolute;left:-9999px">${esc(st.lg.toUpperCase()+" team offense "+S.season)}</caption><thead><tr><th scope="col">#</th><th scope="col"${st.sort==="team"?` aria-sort="${st.dir>0?"ascending":"descending"}"`:""}><button class="th" data-k="team">Team</button></th>${C.map(([k,h,t])=>`<th scope="col" title="${t}"${st.sort===k?` aria-sort="${st.dir>0?"ascending":"descending"}"`:""}><button class="th" data-k="${k}" aria-label="Sort by ${t}">${h}${st.sort===k?(st.dir>0?" ▲":" ▼"):""}</button></th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td class="tm"><b>${esc(r.team)}${r.owner?'<span class="own">Owner</span>':''}</b><span>${r.owner?esc(r.owner):(S.current?"CPU":"")}</span></td>${C.map(([k,,,,d])=>`<td${best[k]!=null&&r[k]===best[k]?' class="hi"':''}>${fmt(r[k],d)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:`<p class="subt">No teams to show.</p>`;
+  $("note").textContent=(S.current?"Owner teams are marked. ":"Owner tags only show for the current season. ")+"Best mark in each column is highlighted. Giveaways and sacks: lower is better. Games not yet submitted aren't counted.";
+  $("foot").textContent=`Stats updated ${O.updated}.`;
+}
+function go(){location.hash=`${st.lg}-s${st.si}`;}
+function fromHash(){const h=location.hash.slice(1).split("-");st.lg=h[0]==="wml2"?"wml2":"wml1";st.si=h[1]?Number(h[1].slice(1))||0:0;render();}
+$("t-wml1").addEventListener("click",()=>{st.lg="wml1";st.si=0;go();});
+$("t-wml2").addEventListener("click",()=>{st.lg="wml2";st.si=0;go();});
+$("seasons").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){st.si=Number(b.dataset.i);go();}});
+$("own").addEventListener("change",e=>{st.own=e.target.checked;render();});
+$("tbl").addEventListener("click",e=>{const b=e.target.closest(".th");if(!b)return;const k=b.dataset.k;const low=(C.find(c=>c[0]===k)||[])[5];if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=(k==="team"||low)?1:-1;}render();const nb=document.querySelector(`.th[data-k="${k}"]`);if(nb)nb.focus();});
+addEventListener("hashchange",fromHash);
+fetch("offense.json?t="+Date.now()).then(r=>r.json()).then(d=>{O=d;fromHash();}).catch(()=>{$("foot").textContent="Couldn't load the stats. Refresh to try again.";});
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io"))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script src="discord.js"></script>
+</body>
+</html>
