@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WML Team History</title>
 <meta name="claude:search" content="Team history for the Working Man League's two Madden franchise leagues, WML1 and WML2. Pick a team to see its record and points each season, how far it went in the playoffs, and a game-by-game log of results. Football-field styled page.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b5d3b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WML">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -128,5 +134,6 @@ const m=location.hash.match(/^#(wml1|wml2)-([A-Z]+)$/);if(m){lg=m[1];team=m[2];}
 fetch("schedule.json?t="+Date.now()).then(r=>r.json()).then(d=>{S=d;fillTeams();render();}).catch(()=>{$("foot").textContent="Couldn't load the schedule. Refresh to try again.";});
 }
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io"))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
