@@ -1,7 +1,9 @@
 /* WML: Discord quick-access button + channel menu (shared by every page) */
 (function(){
   var G="1412532973101781055", base="https://discord.com/channels/"+G+"/";
+  var INV="https://discord.gg/hMggMXh3RA";
   var CH=[
+    ["➕","Join WML","New here? Get your invite",INV,1],
     ["💬","General chat","Talk with the league",base+"1412532974171455551"],
     ["📅","Game schedule","Set up your games",base+"1585143923708530820"],
     ["🏆","Tournament registration","Register or pledge",base+"1586588191245209794"],
@@ -19,6 +21,7 @@
   "#wmlDcBox ul{list-style:none;margin:0;padding:10px}"+
   "#wmlDcBox a{display:flex;gap:14px;align-items:center;min-height:56px;padding:10px 12px;border-radius:12px;color:#fff;text-decoration:none}"+
   "#wmlDcBox a:hover{background:rgba(255,255,255,.08)}"+
+  "#wmlDcBox a.join{background:#f6c445;color:#10261b;margin-bottom:6px}#wmlDcBox a.join small{color:#3a3a1a}#wmlDcBox a.join:hover{background:#ffd35c}"+
   "#wmlDcBox .i{font-size:24px;width:32px;text-align:center}"+
   "#wmlDcBox b{display:block;font-size:17px}#wmlDcBox small{color:#c9d8cf;font-size:14px}"+
   "#wmlDcBox p{margin:0;padding:0 20px 16px;color:#c9d8cf;font-size:14px}"+
@@ -35,8 +38,8 @@
   var dlg=document.createElement("dialog");
   dlg.id="wmlDcBox";dlg.setAttribute("aria-labelledby","wmlDcT");
   dlg.innerHTML='<div class="h"><h2 id="wmlDcT">WML Discord</h2><button class="x" type="button" aria-label="Close">✕</button></div><ul>'+
-    CH.map(function(c){return '<li><a href="'+c[3]+'" target="_blank" rel="noopener"><span class="i" aria-hidden="true">'+c[0]+'</span><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span></a></li>';}).join("")+
-    '</ul><p>Opens in the Discord app if it is installed. You need to be a member of the WML server.</p>';
+    CH.map(function(c){return '<li><a'+(c[4]?' class="join"':'')+' href="'+c[3]+'" target="_blank" rel="noopener"><span class="i" aria-hidden="true">'+c[0]+'</span><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span></a></li>';}).join("")+
+    '</ul><p>Opens in the Discord app if it is installed. Channel links work once you are in the server. New owners: tap Join WML first.</p>';
 
   function open(){ if(dlg.showModal){dlg.showModal();} else {location.href=CH[0][3];} }
   btn.addEventListener("click",function(e){e.stopPropagation();open();});
