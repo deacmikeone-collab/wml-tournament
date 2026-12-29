@@ -302,7 +302,7 @@ const first=e=>{if(e.target===btn)return;document.removeEventListener("pointerdo
 document.addEventListener("pointerdown",first);
 }
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io"))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&(location.hostname.endsWith("github.io")||location.hostname.endsWith("workingmanleague.com")))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 <script src="discord.js"></script>
 </body>
 </html>
