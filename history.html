@@ -135,7 +135,7 @@ const m=location.hash.match(/^#(wml1|wml2)-([A-Z]+)$/);if(m){lg=m[1];team=m[2];}
 fetch("schedule.json?t="+Date.now()).then(r=>r.json()).then(d=>{S=d;fillTeams();render();}).catch(()=>{$("foot").textContent="Couldn't load the schedule. Refresh to try again.";});
 }
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io"))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&(location.hostname.endsWith("github.io")||location.hostname.endsWith("workingmanleague.com")))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 <script src="discord.js"></script>
 </body>
 </html>
