@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T04:36:20.430582+00:00",
+  "updated": "2027-01-01T04:41:42.736020+00:00",
   "cashtag": "$Deacmike1",
   "pool": {
     "wml1": {
@@ -53,6 +53,32 @@
       "saints",
       "td5423",
       "tonythetiger23"
+    ]
+  },
+  "pledgers": {
+    "wml1": [
+      {
+        "name": "Deacone",
+        "team": "Broncos",
+        "paid": true
+      },
+      {
+        "name": "Dragosjinx",
+        "team": "Raiders",
+        "paid": true
+      }
+    ],
+    "wml2": [
+      {
+        "name": "Deacone",
+        "team": "Packers",
+        "paid": true
+      },
+      {
+        "name": "Dragosjinx",
+        "team": "Bears",
+        "paid": true
+      }
     ]
   }
 }
