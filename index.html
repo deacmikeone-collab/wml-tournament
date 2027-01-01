@@ -88,11 +88,20 @@ h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
 .pool .lbl{color:var(--mute);font-size:14px;margin-top:4px}
 .pool p{margin:6px 0 0;font-size:15px}
 .pool b.tag{color:var(--pts)}
+.pledgers{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.pledgers h3{margin:0 0 4px;font:600 18px Oswald,sans-serif;letter-spacing:.3px}
+.pledgers .sub{color:var(--mute);font-size:13px;margin:0 0 10px}
+.pledgers ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pledgers li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--card)}
+.pledgers li small{color:var(--mute);margin-left:6px}
+.pledgers li.pd{border-color:var(--pts)}
+.pledgers .none{color:var(--mute);font-size:14px}
 </style>
 <section class="pool"><div class="wrap">
   <div><h2>💵 Prize pool</h2><p>Funded by registered owners. Pledge with the <b>Pledge to prize pool</b> button in #🏆・tournament-registration, then send it by Cash App to <b class="tag" id="cashtag">$Deacmike1</b> with the note “WML Tournament”.</p></div>
   <div><div class="amt" id="pool-amt">$0</div><div class="lbl" id="pool-lbl">pledged</div></div>
   <div><div class="amt" id="pool-paid">$0</div><div class="lbl">received so far</div></div>
+  <div class="pledgers" aria-live="polite"><h3>🙌 Thank you to our pledgers</h3><p class="sub" id="pl-sub">Owners who pledged to the prize pool</p><ul id="pl-list"></ul></div>
 </div></section>
 
 <style>
@@ -196,7 +205,11 @@ function statsFor(lg,week){
 }
 function isReg(r){const L=(LIVE&&LIVE.registered&&LIVE.registered[st.lg])||REGISTERED[st.lg]||[];return L.includes(r.team.toLowerCase())||L.includes(r.owner.toLowerCase());}
 function money(x){return "$"+Number(x||0).toLocaleString(undefined,{maximumFractionDigits:2});}
-function renderPool(){const p=(LIVE&&LIVE.pool&&LIVE.pool[st.lg])||{pledged:0,paid:0,owners:0};$("pool-amt").textContent=money(p.pledged);$("pool-lbl").textContent=`pledged to ${st.lg.toUpperCase()} by ${p.owners} owner${p.owners===1?"":"s"}`;$("pool-paid").textContent=money(p.paid);if(LIVE&&LIVE.cashtag)$("cashtag").textContent=LIVE.cashtag;}
+function renderPool(){const p=(LIVE&&LIVE.pool&&LIVE.pool[st.lg])||{pledged:0,paid:0,owners:0};$("pool-amt").textContent=money(p.pledged);$("pool-lbl").textContent=`pledged to ${st.lg.toUpperCase()} by ${p.owners} owner${p.owners===1?"":"s"}`;$("pool-paid").textContent=money(p.paid);if(LIVE&&LIVE.cashtag)$("cashtag").textContent=LIVE.cashtag;
+  const PL=(LIVE&&LIVE.pledgers&&LIVE.pledgers[st.lg])||PLEDGERS[st.lg]||[];
+  $("pl-sub").textContent=`Owners who pledged to the ${st.lg.toUpperCase()} prize pool · ✅ received in full`;
+  $("pl-list").innerHTML=PL.length?PL.map(x=>`<li${x.paid?' class="pd"':''}>${x.paid?'✅ ':'⏳ '}<b>${esc(x.name)}</b>${x.team?`<small>${esc(x.team)}</small>`:''}</li>`).join(""):'<li class="none" style="border:0;background:none">No pledges yet. Be the first!</li>';}
+const PLEDGERS={wml1:[{name:"Deacone",team:"Broncos",paid:true},{name:"Dragosjinx",team:"Raiders",paid:true}],wml2:[{name:"Deacone",team:"Packers",paid:true},{name:"Dragosjinx",team:"Bears",paid:true}]};
 function score(rows){
   const n=rows.length;
   for(const r of rows){r.pts=0;r.rk={};}
